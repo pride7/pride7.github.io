@@ -9,7 +9,7 @@ import { url } from '../utils/url-utils'
         <h2 id="featured-projects" class="text-base font-bold text-90">我的作品</h2>
         <a href={url('/projects/')} class="link text-xs text-[var(--btn-content)]">全部作品 →</a>
     </header>
-    <div class="grid gap-2.5 sm:grid-cols-3">
+    <div class="grid gap-2.5 sm:grid-cols-2">
         {projects.map(project => (
             <a href={url(`/projects/#${project.id}`)}
                class="group rounded-xl p-3 bg-black/[0.025] dark:bg-white/[0.035] hover:bg-[var(--btn-regular-bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)] transition">

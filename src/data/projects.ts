@@ -49,4 +49,18 @@ export const projects: Project[] = [
     features: ['策略战斗', '角色养成', '网页游玩'],
     links: [{ label: '开始冒险', url: 'https://wwtales.cn/' }],
   },
+  {
+    id: 'rustdesk',
+    name: 'RustDesk · pride7 版',
+    kind: '远程桌面（基于 RustDesk 修改）',
+    icon: 'fa6-solid:desktop',
+    summary: '在开源远程桌面 RustDesk 上改进会话界面、多显示器和高分屏体验。',
+    description:
+      '基于开源远程桌面 RustDesk 修改的非官方版本。重新设计了会话工具栏、标签页和主页，可以按设备选择连接时显示的屏幕，还能直接调整 Windows 被控端的系统缩放；和官方 RustDesk 互相连接。',
+    features: ['新会话界面', '多显示器', '远程系统缩放'],
+    links: [
+      { label: '访问官网', url: 'https://pride7.github.io/rustdesk/' },
+      { label: 'GitHub', url: 'https://github.com/pride7/rustdesk' },
+    ],
+  },
 ]
