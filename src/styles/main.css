@@ -9,7 +9,37 @@
 
 @layer components {
     .card-base {
-        @apply rounded-[var(--radius-large)] overflow-hidden bg-[var(--card-bg)] transition;
+        @apply rounded-[var(--radius-large)] overflow-hidden bg-[var(--card-bg)] shadow-glass transition;
+    }
+
+    /* Soft colours behind the page, so the glass has something to show */
+    .ambient {
+        @apply fixed inset-0 -z-10 pointer-events-none;
+        background:
+            radial-gradient(55vmax 45vmax at 0% 35%, var(--ambient-pink), transparent 70%),
+            radial-gradient(55vmax 50vmax at 100% 25%, var(--ambient-violet), transparent 70%),
+            radial-gradient(60vmax 45vmax at 85% 100%, var(--ambient-blue), transparent 70%),
+            radial-gradient(50vmax 40vmax at 15% 100%, var(--ambient-peach), transparent 70%);
+    }
+
+    /* Only cards that overlap the banner need the blur. Behind the others there is just a smooth gradient,
+       where a blur looks the same and only slows down scrolling. Parents must not have an opacity or filter. */
+    #sidebar .card-base:first-child,
+    #content-wrapper > .card-base:first-child,
+    #content-wrapper > :first-child > .card-base:first-child {
+        @apply backdrop-blur-xl
+    }
+
+    /* On small screens the post list is a single card */
+    @media (max-width: 767px) {
+        .post-list {
+            @apply rounded-[var(--radius-large)] bg-[var(--card-bg)] shadow-glass backdrop-blur-xl
+        }
+        .post-list > .card-base {
+            @apply bg-transparent shadow-none rounded-none;
+            /* A second blur inside the list would paint the glass twice */
+            backdrop-filter: none !important;
+        }
     }
     h1, h2, h3, h4, h5, h6, p, a, span, li, ul, ol, blockquote, code, pre, table, th, td, strong {
         @apply transition;
@@ -28,7 +58,7 @@
         @apply transition rounded-md p-1.5 -m-1.5 expand-animation;
     }
     .float-panel {
-        @apply top-[5.25rem] rounded-[var(--radius-large)] overflow-hidden bg-[var(--float-panel-bg)] transition shadow-xl dark:shadow-none
+        @apply top-[4.25rem] rounded-[var(--radius-large)] overflow-hidden bg-[var(--float-panel-bg)] backdrop-blur-2xl transition shadow-glass-float
     }
     .float-panel-closed {
         @apply -translate-y-1 opacity-0 pointer-events-none
@@ -38,7 +68,7 @@
     }
 
     .btn-card {
-        @apply transition flex items-center justify-center bg-[var(--card-bg)] hover:bg-[var(--btn-card-bg-hover)]
+        @apply transition flex items-center justify-center bg-[var(--card-bg)] shadow-glass hover:bg-[var(--btn-card-bg-hover)]
         active:bg-[var(--btn-card-bg-active)]
     }
     .btn-card.disabled {
@@ -60,6 +90,15 @@
     .btn-regular {
         @apply transition flex items-center justify-center bg-[var(--btn-regular-bg)] hover:bg-[var(--btn-regular-bg-hover)] active:bg-[var(--btn-regular-bg-active)]
         text-[var(--btn-content)] dark:text-white/75
+    }
+
+    .nav-link {
+        @apply after:content-[''] after:absolute after:bottom-1 after:left-1/2 after:-translate-x-1/2
+        after:h-[0.1875rem] after:w-0 after:rounded-full after:bg-[var(--primary)] after:transition-all;
+
+        &[aria-current="page"] {
+            @apply text-[var(--btn-content)] after:w-4
+        }
     }
 
     .link-underline {
@@ -161,4 +200,16 @@
 
 .collapsed {
     height: var(--collapsedHeight);
+}
+
+/* Solid surfaces for people who ask their system for less transparency */
+@media (prefers-reduced-transparency: reduce) {
+    html:root,
+    html:root.dark {
+        --card-bg: var(--card-bg-solid);
+        --float-panel-bg: var(--card-bg-solid);
+    }
+    .ambient {
+        display: none
+    }
 }

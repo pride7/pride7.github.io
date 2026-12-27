@@ -25,19 +25,29 @@ define(vars)
 define({
   --primary: oklch(0.70 0.14 var(--hue)) oklch(0.75 0.14 var(--hue))
   --page-bg: oklch(0.95 0.01 var(--hue)) oklch(0.16 0.014 var(--hue))
-  --card-bg: white oklch(0.23 0.015 var(--hue))
+  /* Glass surfaces. unquote() keeps Stylus from treating the alpha slash as a division */
+  --card-bg: unquote('oklch(1 0 0 / 0.66)') unquote('oklch(0.25 0.02 var(--hue) / 0.6)')
+  --card-bg-solid: white oklch(0.23 0.015 var(--hue))
+  --glass-edge: unquote('oklch(1 0 0 / 0.65)') unquote('oklch(1 0 0 / 0.08)')
+  --glass-shadow: unquote('oklch(0.4 0.08 300 / 0.1)') unquote('oklch(0 0 0 / 0.3)')
+
+  /* Soft colours behind the glass, taken from the banner */
+  --ambient-pink: unquote('oklch(0.9 0.045 355 / 0.85)') unquote('oklch(0.38 0.09 355 / 0.4)')
+  --ambient-violet: unquote('oklch(0.89 0.042 300 / 0.8)') unquote('oklch(0.36 0.09 300 / 0.45)')
+  --ambient-blue: unquote('oklch(0.91 0.036 250 / 0.9)') unquote('oklch(0.36 0.08 250 / 0.45)')
+  --ambient-peach: unquote('oklch(0.935 0.028 45 / 0.8)') unquote('oklch(0.34 0.06 30 / 0.3)')
 
   --btn-content: oklch(0.55 0.12 var(--hue)) oklch(0.75 0.1 var(--hue))
 
-  --btn-regular-bg: oklch(0.95 0.025 var(--hue)) oklch(0.33 0.035 var(--hue))
-  --btn-regular-bg-hover: oklch(0.9 0.05 var(--hue)) oklch(0.38 0.04 var(--hue))
-  --btn-regular-bg-active: oklch(0.85 0.08 var(--hue)) oklch(0.43 0.045 var(--hue))
+  --btn-regular-bg: unquote('oklch(0.62 0.16 var(--hue) / 0.12)') unquote('oklch(0.8 0.08 var(--hue) / 0.14)')
+  --btn-regular-bg-hover: unquote('oklch(0.62 0.16 var(--hue) / 0.2)') unquote('oklch(0.8 0.08 var(--hue) / 0.2)')
+  --btn-regular-bg-active: unquote('oklch(0.62 0.16 var(--hue) / 0.28)') unquote('oklch(0.8 0.08 var(--hue) / 0.26)')
 
-  --btn-plain-bg-hover: oklch(0.95 0.025 var(--hue)) oklch(0.30 0.035 var(--hue))
-  --btn-plain-bg-active: oklch(0.98 0.01 var(--hue)) oklch(0.27 0.025 var(--hue))
+  --btn-plain-bg-hover: unquote('oklch(0.62 0.16 var(--hue) / 0.1)') unquote('oklch(0.8 0.08 var(--hue) / 0.12)')
+  --btn-plain-bg-active: unquote('oklch(0.62 0.16 var(--hue) / 0.05)') unquote('oklch(0.8 0.08 var(--hue) / 0.07)')
 
-  --btn-card-bg-hover: oklch(0.98 0.005 var(--hue)) oklch(0.3 0.03 var(--hue))
-  --btn-card-bg-active: oklch(0.9 0.03 var(--hue)) oklch(0.35 0.035 var(--hue))
+  --btn-card-bg-hover: unquote('oklch(1 0 0 / 0.9)') unquote('oklch(0.32 0.03 var(--hue) / 0.7)')
+  --btn-card-bg-active: unquote('oklch(0.93 0.03 var(--hue) / 0.8)') unquote('oklch(0.38 0.035 var(--hue) / 0.7)')
 
   --enter-btn-bg: var(--btn-regular-bg)
   --enter-btn-bg-hover: var(--btn-regular-bg-hover)
@@ -64,7 +74,7 @@ define({
   --link-hover: oklch(0.95 0.025 var(--hue)) oklch(0.40 0.08 var(--hue))
   --link-active: oklch(0.90 0.05 var(--hue)) oklch(0.35 0.07 var(--hue))
 
-  --float-panel-bg: white oklch(0.19 0.015 var(--hue))
+  --float-panel-bg: unquote('oklch(1 0 0 / 0.78)') unquote('oklch(0.21 0.02 var(--hue) / 0.75)')
 
   --scrollbar-bg-light: black(0.4)
   --scrollbar-bg-hover-light: black(0.5)
@@ -90,8 +100,8 @@ define({
   --admonitions-color-caution: oklch(0.6 0.2 25) oklch(0.65 0.2 25)
 
   --toc-badge-bg: oklch(0.9 0.045 var(--hue)) var(--btn-regular-bg)
-  --toc-btn-hover: oklch(0.92 0.015 var(--hue)) oklch(0.22 0.02 var(--hue))
-  --toc-btn-active: oklch(0.90 0.015 var(--hue)) oklch(0.25 0.02 var(--hue))
+  --toc-btn-hover: unquote('oklch(1 0 0 / 0.45)') unquote('oklch(1 0 0 / 0.06)')
+  --toc-btn-active: unquote('oklch(1 0 0 / 0.65)') unquote('oklch(1 0 0 / 0.1)')
   --toc-width: calc((100vw - var(--page-width)) / 2 - 1rem)
   --toc-item-active: oklch(0.70 0.13 var(--hue)) oklch(0.35 0.07 var(--hue))
 })

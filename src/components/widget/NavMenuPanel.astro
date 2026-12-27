@@ -1,7 +1,7 @@
 ---
 import { type NavBarLink } from '../../types/config'
 import { Icon } from 'astro-icon/components'
-import { url } from '../../utils/url-utils'
+import { isCurrentNavLink, url } from '../../utils/url-utils'
 
 interface Props {
   links: NavBarLink[]
@@ -9,14 +9,16 @@ interface Props {
 
 const links = Astro.props.links
 ---
-<div id="nav-menu-panel" class:list={["float-panel float-panel-closed absolute transition-all fixed right-4 px-2 py-2"]}>
+<div id="nav-menu-panel" class:list={["float-panel float-panel-closed absolute transition-all right-0 px-2 py-2"]}>
     {links.map((link) => (
-        <a href={link.external ? link.url : url(link.url)} class="group flex justify-between items-center py-2 pl-3 pr-1 rounded-lg gap-8
+        <a href={link.external ? link.url : url(link.url)} data-nav-link={!link.external}
+           aria-current={!link.external && isCurrentNavLink(url(link.url), Astro.url.pathname) ? "page" : null}
+           class="group flex justify-between items-center py-2 pl-3 pr-1 rounded-lg gap-8
             hover:bg-[var(--btn-plain-bg-hover)] active:bg-[var(--btn-plain-bg-active)] transition
         "
            target={link.external ? "_blank" : null}
         >
-            <div class="transition text-black/75 dark:text-white/75 font-bold group-hover:text-[var(--primary)] group-active:text-[var(--primary)]">
+            <div class="transition text-black/75 dark:text-white/75 font-medium group-hover:text-[var(--primary)] group-active:text-[var(--primary)] group-aria-[current=page]:text-[var(--btn-content)]">
                 {link.name}
             </div>
             {!link.external && <Icon name="material-symbols:chevron-right-rounded"

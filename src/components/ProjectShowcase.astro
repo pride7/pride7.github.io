@@ -12,7 +12,7 @@ import { url } from '../utils/url-utils'
     <div class="grid gap-2.5 sm:grid-cols-2">
         {projects.map(project => (
             <a href={url(`/projects/#${project.id}`)}
-               class="group rounded-xl p-3 bg-black/[0.025] dark:bg-white/[0.035] hover:bg-[var(--btn-regular-bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)] transition">
+               class="group rounded-xl p-3 bg-white/50 dark:bg-white/[0.04] ring-1 ring-inset ring-black/[0.04] dark:ring-white/[0.06] hover:bg-[var(--btn-regular-bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)] transition">
                 <div class="flex items-center gap-2">
                     <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--btn-regular-bg)] text-[var(--btn-content)]">
                         <Icon name={project.icon} class="text-sm" aria-hidden="true" />

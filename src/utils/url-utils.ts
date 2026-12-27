@@ -30,6 +30,14 @@ export function getDir(path: string): string {
   return path.substring(0, lastSlashIndex + 1)
 }
 
+// Whether a navbar link points to the page being viewed. Home also covers its numbered pages, but not /404.
+export function isCurrentNavLink(link: string, current: string): boolean {
+  if (pathsEqual(link, url('/'))) {
+    return /^\/((?!404)\d+\/?)?$/.test(current.slice(url('/').length - 1))
+  }
+  return current.startsWith(link)
+}
+
 export function url(path: string) {
   return joinUrl('', import.meta.env.BASE_URL, path)
 }

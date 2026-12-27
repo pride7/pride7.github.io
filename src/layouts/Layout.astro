@@ -164,6 +164,7 @@ const ogImageURL = new URL(url(siteConfig.ogImage), Astro.site)
 	<body class=" min-h-screen transition " class:list={[{"lg:is-home": isHomePage, "enable-banner": enableBanner}]}
 		  data-overlayscrollbars-initialize
 	>
+		<div class="ambient" aria-hidden="true"></div>
 		<ConfigCarrier></ConfigCarrier>
 		<slot />
 
@@ -183,7 +184,8 @@ const ogImageURL = new URL(url(siteConfig.ogImage), Astro.site)
 		@apply h-[var(--banner-height-home)] translate-y-[var(--banner-height-extend)]
 	}
 	.enable-banner #banner-wrapper {
-		@apply h-[var(--banner-height-home)]
+		@apply h-[var(--banner-height-home)];
+		mask-image: linear-gradient(to bottom, black calc(100% - 10rem), transparent);
 	}
 
 	.enable-banner.is-home #banner {

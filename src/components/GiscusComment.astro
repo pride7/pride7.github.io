@@ -2,7 +2,7 @@
 import { comment } from "../config";
 ---
 
-<div class="giscus mb-4"></div>
+<div class="giscus"></div>
 <script is:inline define:vars={{ config: comment.giscusConfig, themes: comment.giscusTheme }}>
   const siteTheme = () =>
     document.documentElement.classList.contains('dark') ? themes.dark : themes.light

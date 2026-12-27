@@ -3,4 +3,4 @@ import { comment } from "../config";
 import GiscusComment from "./GiscusComment.astro";
 ---
 
-{comment.enable && comment.type === "giscus" && <GiscusComment />}
+{comment.enable && comment.type === "giscus" && <div class="card-base px-6 md:px-9 py-6 my-4"><GiscusComment /></div>}

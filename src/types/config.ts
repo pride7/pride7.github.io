@@ -45,6 +45,7 @@ export type NavBarLink = {
   name: string
   url: string
   external?: boolean
+  icon?: string    // Show the link as an icon on the right of the navbar instead of text
 }
 
 export type NavBarConfig = {
