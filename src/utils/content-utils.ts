@@ -1,22 +1,17 @@
-import { getCollection } from 'astro:content'
-import type { BlogPostData } from '@/types/config'
+import { type CollectionEntry, getCollection } from 'astro:content'
 import I18nKey from '@i18n/i18nKey'
 import { i18n } from '@i18n/translation'
 
-export async function getSortedPosts(): Promise<
-  { body: string, data: BlogPostData; slug: string }[]
-> {
-  const allBlogPosts = (await getCollection('posts', ({ data }) => {
+export async function getSortedPosts(): Promise<CollectionEntry<'posts'>[]> {
+  const allBlogPosts = await getCollection('posts', ({ data }) => {
     return import.meta.env.PROD ? data.draft !== true : true
-  })) as unknown as { body: string, data: BlogPostData; slug: string }[]
+  })
 
-  const sorted = allBlogPosts.sort(
-    (a: { data: BlogPostData }, b: { data: BlogPostData }) => {
-      const dateA = new Date(a.data.published)
-      const dateB = new Date(b.data.published)
-      return dateA > dateB ? -1 : 1
-    },
-  )
+  const sorted = allBlogPosts.sort((a, b) => {
+    const dateA = new Date(a.data.published)
+    const dateB = new Date(b.data.published)
+    return dateA > dateB ? -1 : 1
+  })
 
   for (let i = 1; i < sorted.length; i++) {
     sorted[i].data.nextSlug = sorted[i - 1].slug
@@ -48,9 +43,12 @@ export async function getTagList(): Promise<Tag[]> {
     })
   })
 
-  // sort tags
+  // sort tags: most used first, then by name
   const keys: string[] = Object.keys(countMap).sort((a, b) => {
-    return a.toLowerCase().localeCompare(b.toLowerCase())
+    return (
+      countMap[b] - countMap[a] ||
+      a.toLowerCase().localeCompare(b.toLowerCase())
+    )
   })
 
   return keys.map(key => ({ name: key, count: countMap[key] }))
@@ -77,8 +75,11 @@ export async function getCategoryList(): Promise<Category[]> {
       : 1
   })
 
+  // most used first, then by name
   const lst = Object.keys(count).sort((a, b) => {
-    return a.toLowerCase().localeCompare(b.toLowerCase())
+    return (
+      count[b] - count[a] || a.toLowerCase().localeCompare(b.toLowerCase())
+    )
   })
 
   const ret: Category[] = []

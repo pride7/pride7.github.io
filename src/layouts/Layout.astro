@@ -18,7 +18,9 @@ import {
   BANNER_HEIGHT,
   BANNER_HEIGHT_EXTEND,
   BANNER_HEIGHT_HOME,
+  PAGE_SIDE_SPACE,
   PAGE_WIDTH,
+  PAGE_WIDTH_MAX,
 } from '../constants/constants'
 import { defaultFavicons } from '../constants/icon'
 import type { Favicon } from '../types/config'
@@ -75,6 +77,7 @@ const bannerOffsetByPosition = {
 const bannerOffset =
   bannerOffsetByPosition[siteConfig.banner.position || 'center']
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
+const ogImageURL = new URL(url(siteConfig.ogImage), Astro.site)
 ---
 
 <!DOCTYPE html>
@@ -94,6 +97,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 		<meta property="og:url" content={canonicalURL}>
 		<meta property="og:title" content={pageTitle}>
 		<meta property="og:description" content={description || pageTitle}>
+		<meta property="og:image" content={ogImageURL}>
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
 		{setOGTypeArticle ? (
         <meta property="og:type" content="article" />
         ) : (
@@ -104,6 +110,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 		<meta property="twitter:url" content={canonicalURL}>
 		<meta name="twitter:title" content={pageTitle}>
 		<meta name="twitter:description" content={description || pageTitle}>
+		<meta name="twitter:image" content={ogImageURL}>
 
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
@@ -145,7 +152,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 		</script>
 		<style define:vars={{
 			configHue,
-			'page-width': `${PAGE_WIDTH}rem`,
+			'page-width': `clamp(${PAGE_WIDTH}rem, 100vw - ${PAGE_SIDE_SPACE}rem, ${PAGE_WIDTH_MAX}rem)`,
 		}}></style>  <!-- defines global css variables. This will be applied to <html> <body> and some other elements idk why -->
 
 

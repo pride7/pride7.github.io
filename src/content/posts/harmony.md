@@ -2,8 +2,8 @@
 title: 鸿蒙开发入门
 published: 2025-05-18
 description: 简单记录一下鸿蒙入门的一些知识。
-tags: [鸿蒙]
-category: 开发
+tags: [前端开发]
+category: 技术
 draft: false
 ---
 

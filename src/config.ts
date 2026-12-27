@@ -37,7 +37,8 @@ export const siteConfig: SiteConfig = {
       src: '/favicon/favicon.png',    // Fallback for browsers without SVG favicon support
       sizes: '192x192',
     },
-  ]
+  ],
+  ogImage: '/og-image.jpg',    // Preview image when a link is shared (1200x630), relative to the /public directory
 }
 
 export const navBarConfig: NavBarConfig = {
@@ -108,10 +109,14 @@ export const comment = {
     "data-reactions-enabled": "1",
     "data-emit-metadata": "0",
     "data-input-position": "top",
-    "data-theme": "light",
     "data-lang": "zh-CN",
     "data-loading": "lazy",
     crossorigin: "anonymous",
+  },
+  // giscus themes used for the site's light and dark mode
+  giscusTheme: {
+    light: "light",
+    dark: "transparent_dark",
   },
 };
 

@@ -16,4 +16,7 @@ export const BANNER_HEIGHT_HOME = BANNER_HEIGHT + BANNER_HEIGHT_EXTEND
 export const MAIN_PANEL_OVERLAPS_BANNER_HEIGHT = 3.5
 
 // Page width: rem
+// Grows from PAGE_WIDTH to PAGE_WIDTH_MAX on large screens, leaving PAGE_SIDE_SPACE for the TOC
 export const PAGE_WIDTH = 75
+export const PAGE_WIDTH_MAX = 88
+export const PAGE_SIDE_SPACE = 34

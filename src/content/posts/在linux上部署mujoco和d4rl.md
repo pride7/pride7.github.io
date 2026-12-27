@@ -4,9 +4,8 @@ published: 2024-10-14
 description: 在linux上部署d4rl所需的环境。
 tags:
   - Linux
-  - DevTools
   - 强化学习
-category: 工具
+category: 技术
 draft: false
 ---
 ## 1 搭建mujoco210

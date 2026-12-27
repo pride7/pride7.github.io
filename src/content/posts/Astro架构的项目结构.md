@@ -3,8 +3,8 @@ title: Astro架构的项目结构
 published: 2024-09-14
 description: Astro的项目结构
 tags:
-  - DevTools
-category: 开发
+  - 前端开发
+category: 技术
 draft: false
 date_created: 2024-09-14-周六
 ---

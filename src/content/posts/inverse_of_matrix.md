@@ -57,8 +57,10 @@ $$
 
 ## 3.逆的本质
 
-<div align=center>
-    <img src="/src/pages/posts/images/map.jpg" alt="map" style="width:75%;" />
+<div style="width:75%;margin:0 auto;">
+
+![矩阵 A 把 V 中的 x 映射到 W 中的 b，B 再把 b 映射回 x](./images/map.jpg)
+
 </div>
 
 矩阵$A$将$x$映射为$b$，也即$Ax=b$.

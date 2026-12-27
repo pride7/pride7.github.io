@@ -1,11 +1,11 @@
 ---
 import path from 'node:path'
-import { getCollection } from 'astro:content'
 import License from '@components/misc/License.astro'
 import Markdown from '@components/misc/Markdown.astro'
 import I18nKey from '@i18n/i18nKey'
 import { i18n } from '@i18n/translation'
 import MainGridLayout from '@layouts/MainGridLayout.astro'
+import { getSortedPosts } from '@utils/content-utils'
 import { getDir, getPostUrlBySlug } from '@utils/url-utils'
 import { Icon } from 'astro-icon/components'
 import { licenseConfig } from 'src/config'
@@ -16,9 +16,8 @@ import { formatDateToYYYYMMDD } from '../../utils/date-utils'
 import Comment from '@components/Comment.astro'
 
 export async function getStaticPaths() {
-  const blogEntries = await getCollection('posts', ({ data }) => {
-    return import.meta.env.PROD ? data.draft !== true : true
-  })
+  // Use getSortedPosts because it fills in the previous and next post
+  const blogEntries = await getSortedPosts()
   return blogEntries.map(entry => ({
     params: { slug: entry.slug },
     props: { entry },

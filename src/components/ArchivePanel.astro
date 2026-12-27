@@ -33,7 +33,7 @@ if (Array.isArray(categories) && categories.length > 0) {
 const groups: { year: number; posts: typeof posts }[] = (() => {
   const groupedPosts = posts.reduce(
     (grouped: { [year: number]: typeof posts }, post) => {
-      const year = post.data.published.getFullYear()
+      const year = post.data.published.getUTCFullYear()
       if (!grouped[year]) {
         grouped[year] = []
       }
@@ -54,9 +54,10 @@ const groups: { year: number; posts: typeof posts }[] = (() => {
   return groupedPostsArray
 })()
 
+// Use UTC like formatDateToYYYYMMDD, so the date doesn't depend on the build machine's time zone
 function formatDate(date: Date) {
-  const month = (date.getMonth() + 1).toString().padStart(2, '0')
-  const day = date.getDate().toString().padStart(2, '0')
+  const month = (date.getUTCMonth() + 1).toString().padStart(2, '0')
+  const day = date.getUTCDate().toString().padStart(2, '0')
   return `${month}-${day}`
 }
 

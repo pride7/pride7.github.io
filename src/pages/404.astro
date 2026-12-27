@@ -1,0 +1,16 @@
+---
+import MainGridLayout from '../layouts/MainGridLayout.astro'
+import { url } from '../utils/url-utils'
+---
+
+<MainGridLayout title="页面不存在" description="这个页面不存在，或者已经换了地址。">
+    <section aria-labelledby="not-found" class="card-base px-6 md:px-9 py-10 mb-4 text-center onload-animation">
+        <div class="text-6xl font-bold text-[var(--primary)] mb-4">404</div>
+        <h1 id="not-found" class="text-xl md:text-2xl font-bold text-90 mb-2">这个页面不存在</h1>
+        <p class="text-75 text-sm leading-relaxed">可能是网址写错了，也可能是页面换了地址。文章都可以在归档里找到。</p>
+        <nav aria-label="返回" class="flex flex-wrap justify-center gap-2 mt-6 text-sm font-medium">
+            <a class="btn-regular rounded-lg px-4 py-2" href={url('/')}>回到首页</a>
+            <a class="btn-regular rounded-lg px-4 py-2" href={url('/archive/')}>查看归档</a>
+        </nav>
+    </section>
+</MainGridLayout>

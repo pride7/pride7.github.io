@@ -3,8 +3,8 @@ title: obsidian同步
 published: 2023-10-10
 description: 关于实现obsidian三端同步的方法。
 # image: 
-tags: [Productivity]
-category: 工具
+tags: [效率工具, Git]
+category: 技术
 draft: false
 ---
 

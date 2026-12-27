@@ -7,11 +7,23 @@ interface Props {
   alt?: string
   position?: string
   basePath?: string
+  widths?: number[]    // Extra sizes to generate, so small screens can load a smaller file
+  sizes?: string
+  priority?: boolean    // Load right away instead of lazily, for images at the top of the page
 }
 import { Image } from 'astro:assets'
 import { url } from '../../utils/url-utils'
 
-const { id, src, alt, position = 'center', basePath = '/' } = Astro.props
+const {
+  id,
+  src,
+  alt,
+  position = 'center',
+  basePath = '/',
+  widths,
+  sizes,
+  priority,
+} = Astro.props
 const className = Astro.props.class
 
 const isLocal = !(
@@ -41,10 +53,13 @@ if (isLocal) {
 
 const imageClass = 'w-full h-full object-cover'
 const imageStyle = `object-position: ${position}`
+const loadingAttrs = priority
+  ? ({ loading: 'eager', fetchpriority: 'high' } as const)
+  : {}
 ---
 <div id={id} class:list={[className, 'overflow-hidden relative']}>
     <div class="transition absolute inset-0 dark:bg-black/10 bg-opacity-50 pointer-events-none"></div>
-    {isLocal && img && <Image src={img} alt={alt || ""} class={imageClass} style={imageStyle}/>}
+    {isLocal && img && <Image src={img} alt={alt || ""} class={imageClass} style={imageStyle} width={widths && Math.max(...widths)} widths={widths} sizes={sizes} {...loadingAttrs}/>}
     {!isLocal && <img src={isPublic ? url(src) : src} alt={alt || ""} class={imageClass} style={imageStyle}/>}
 </div>
 

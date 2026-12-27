@@ -3,7 +3,7 @@ title: How Log-Likelihood Helps Approximate the True Data Distribution?
 published: 2024-09-19
 description: Some thoughts about why we use log-likelihood as the loss function when we approximate the true data distribution.
 tags:
-  - 机器学习
+  - 生成式AI
 category: 学习
 draft: false
 ---

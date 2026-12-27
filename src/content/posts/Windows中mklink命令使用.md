@@ -3,8 +3,8 @@ title: Windows中mklink 命令使用：创建文件和目录链接的终极指�
 published: 2025-01-07
 description: 详细介绍Windows中mklink命令的用法，帮助用户轻松创建符号链接、硬链接和目录联接，实现跨磁盘和目录管理。
 tags:
-  - CLI
-category: 工具
+  - 效率工具
+category: 技术
 draft: false
 ---
 ## 1 什么是 `mklink` ？  

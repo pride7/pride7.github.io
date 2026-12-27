@@ -2,5 +2,37 @@
 import { comment } from "../config";
 ---
 
-<div class="giscus"></div>
-<script src="https://giscus.app/client.js" {...comment.giscusConfig}></script>
+<div class="giscus mb-4"></div>
+<script is:inline define:vars={{ config: comment.giscusConfig, themes: comment.giscusTheme }}>
+  const siteTheme = () =>
+    document.documentElement.classList.contains('dark') ? themes.dark : themes.light
+  let theme = siteTheme()
+
+  const script = document.createElement('script')
+  script.src = 'https://giscus.app/client.js'
+  script.async = true
+  for (const [name, value] of Object.entries(config)) script.setAttribute(name, value)
+  script.setAttribute('data-theme', theme)
+  document.querySelector('.giscus').after(script)
+
+  // Keep the comments in step when the site switches between light and dark
+  window.giscusThemeObserver?.disconnect()
+  window.giscusThemeObserver = new MutationObserver(() => {
+    if (siteTheme() === theme) return
+    theme = siteTheme()
+    const frame = document.querySelector('iframe.giscus-frame')
+    if (!frame) {
+      script.setAttribute('data-theme', theme)
+    } else if (frame.classList.contains('giscus-frame--loading')) {
+      const src = new URL(frame.src)
+      src.searchParams.set('theme', theme)
+      frame.src = src.href
+    } else {
+      frame.contentWindow.postMessage({ giscus: { setConfig: { theme } } }, 'https://giscus.app')
+    }
+  })
+  window.giscusThemeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['class'],
+  })
+</script>

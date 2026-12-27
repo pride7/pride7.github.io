@@ -4,7 +4,7 @@ published: 2025-01-13
 description: Notes for this paper
 tags:
   - 生成式AI
-category: 论文
+category: 学习
 draft: false
 ---
 This paper focuses on consistency training. The main changes are shown in the table.
