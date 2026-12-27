@@ -81,7 +81,6 @@ draft: false
     - Matrix: $<X,Y> =\text{tr}(X^TY)$
   - **Dual cone** of a cone K: $K^*=\{ y|<y,x> \ \geq 0 \ \forall x \in K \}$
     note: definition depends on choice of **inner product**
-  - ![[Convex sets 2024-01-20 20.27.25.excalidraw]]
 
 > [!note] 迹运算
 >

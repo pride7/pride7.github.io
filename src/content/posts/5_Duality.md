@@ -292,7 +292,6 @@ p^{*}(u,v)\geq p^{*}(0,0)- \lambda^{* \ T}u-v^{*\ T}v
 $$
 
 **Sensitivity interpretations:**
-![[b21a7823aef5cf9d0fb8973dff1540e 1.jpg|450]]
 
 - If $\lambda_{i}^{*}$ is large and we tighten the $i$ th constraint (i.e., choose $u_{i} < 0$), then the optimal value $p^{*}(u,v)$ is guaranteed to increase greatly.
 - If $\nu^{*}_{i}$ is large and positive and we take $v_{i} < 0$, or if $\nu^{*}_{i}$ is large and negative and we take $v_{i}>0$, then the optimal value $p^{*}(u,v)$ is guaranteed to increase greatly.
